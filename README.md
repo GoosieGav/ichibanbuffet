@@ -90,15 +90,15 @@ ichiban-buffet/
 ## 🎨 Design System
 
 ### **Color Palette**
-- **Primary actions** `--red` (#a53640)
-- **Links and secondary controls** `--blue` (#315e7c)
+- **Primary actions** `--red` (#af3029)
+- **Links and secondary controls** `--blue` (#25597f)
 - **Hero and footer** `--dark` (#152d42)
 - **Background** `--paper` (#fbfaf7)
 - **Text** `--ink` (#203448)
 
 ### **Typography**
 - **Headings**: Georgia and local serif fallbacks
-- **Body Text**: Locally available Inter or the system sans-serif
+- **Body Text**: Self-hosted [Mona Sans](https://github.com/github/mona-sans) with a system sans-serif fallback. The font license is in `assets/mona-sans-LICENSE.txt`.
 - **Responsive Sizing**: Fluid typography with clamp() functions
 
 ### **Layout Features**
@@ -160,7 +160,7 @@ php -S localhost:8000
 Update CSS custom properties in `styles.css`:
 ```css
 :root {
-  --red: #a53640;   /* Primary actions */
+  --red: #af3029;   /* Primary actions */
   --paper: #fbfaf7;  /* Page background */
   --ink: #203448;    /* Body text */
 }

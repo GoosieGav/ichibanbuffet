@@ -7,12 +7,13 @@
   <meta name="description" content="Compare buffet prices, find hours and directions, and order from Ichiban Buffet in Springfield, Missouri. Enjoy Japanese sushi, Chinese stir-fries and American favorites.">
   <meta name="theme-color" content="#152d42">
   <link rel="icon" href="images/favicon.png?v=3" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=5" defer></script>
+  <link rel="preload" href="assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=6" defer></script>
 </head>
 <body id="home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <aside class="notice" data-hide-after="2026-11-27" aria-label="Holiday closure">
+  <aside class="notice" hidden data-hide-after="2026-11-27" aria-label="Holiday closure">
     <strong>Closed for Thanksgiving</strong>
     <time datetime="2026-11-26">Thursday, November 26, 2026</time>
   </aside>
@@ -23,7 +24,7 @@
         <span>Ichiban Buffet</span>
       </a>
       <nav class="nav" aria-label="Main navigation">
-        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden><span class="menu-icon" aria-hidden="true"></span>Menu</button>
         <ul class="nav-links" id="nav-links">
           <li><a href="#menu">Buffet prices</a></li>
           <li><a href="#gallery">Gallery</a></li>
@@ -36,16 +37,25 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="restaurant-name">
-      <img class="hero-photo" src="images/hero-background.webp"
+      <div class="hero-scene">
+        <img id="buffet-view" class="hero-photo" src="images/hero-background.webp"
            srcset="images/hero-background-1200.webp 1200w, images/hero-background.webp 1920w"
-           sizes="(max-width: 38rem) 100vw, 70vw" width="1920" height="1439" alt="" fetchpriority="high">
+           sizes="(max-width: 38rem) 100vw, 70vw" width="1920" height="1439" alt="Hot dishes along the buffet counter" fetchpriority="high">
+        <img id="sushi-view" class="hero-photo" src="images/sushiBarimage.webp" alt="Sushi rolls at the sushi bar" width="1000" height="746" fetchpriority="low" aria-hidden="true">
+        <img id="crab-view" class="hero-photo" src="images/crablegs.webp" alt="Steamed crab legs" width="944" height="1200" fetchpriority="low" aria-hidden="true">
+      </div>
       <div class="wrap hero-inner">
         <p class="location-label">Springfield, Missouri</p>
         <h1 id="restaurant-name"><img src="images/logo.webp?v=3" width="1040" height="594" alt="Ichiban Buffet"></h1>
-        <p class="hero-intro">Over 100 buffet favorites, from fresh sushi and Chinese stir-fries to American comfort food.</p>
+        <p class="hero-intro">All you can eat, with over 100 choices from fresh sushi to Chinese stir-fries and American classics.</p>
         <div class="actions">
           <a class="button primary" href="#menu">View buffet prices <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="https://maps.google.com/?q=625%20N%20Glenstone%20Ave%2C%20Springfield%2C%20MO%2065802">Get directions <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="photo-picker" role="group" aria-label="Featured photos" hidden>
+          <button type="button" aria-controls="buffet-view" aria-pressed="true">Buffet</button>
+          <button type="button" aria-controls="sushi-view" aria-pressed="false">Sushi bar</button>
+          <button type="button" aria-controls="crab-view" aria-pressed="false">Crab legs</button>
         </div>
       </div>
     </section>
@@ -82,9 +92,9 @@
       <div class="wrap section">
         <h2 id="about-heading">At the buffet</h2>
         <div class="cuisines" id="about-buffet">
-          <div><h3>Sushi &amp; hibachi</h3><p>Find fresh sushi on the buffet, or order sashimi and specialty rolls à la carte.</p></div>
-          <div><h3>Chinese favorites</h3><p>Explore stir-fries, lo mein, General Tso’s chicken, and lunch specials served with fried rice.</p></div>
-          <div><h3>Comfort classics</h3><p>Round out your plate with grilled steak, fried chicken, mashed potatoes, fruit, and dessert.</p></div>
+          <div><img src="images/sushiBarimage.webp" alt="" width="1000" height="746" loading="lazy"><h3>Sushi &amp; hibachi</h3><p>Find fresh sushi on the buffet, or order sashimi and specialty rolls à la carte.</p></div>
+          <div><img src="images/food_image.webp" alt="" width="900" height="1200" loading="lazy"><h3>Chinese favorites</h3><p>Explore stir-fries, lo mein, General Tso’s chicken, and lunch specials served with fried rice.</p></div>
+          <div><img src="images/plate_image.webp" alt="" width="1000" height="869" loading="lazy"><h3>Comfort classics</h3><p>Round out your plate with grilled steak, fried chicken, mashed potatoes, fruit, and dessert.</p></div>
         </div>
       </div>
     </section>
@@ -189,7 +199,7 @@
             <div><dt>Sunday–Thursday</dt><dd>11 AM–9 PM</dd></div>
             <div><dt>Friday–Saturday</dt><dd>11 AM–10 PM</dd></div>
           </dl>
-          <p class="hours-note" data-hide-after="2026-11-27">Closed for Thanksgiving on Thursday, November 26, 2026.</p>
+          <p class="hours-note" hidden data-hide-after="2026-11-27">Closed for Thanksgiving on Thursday, November 26, 2026.</p>
         </div>
       </div>
     </section>

@@ -8,6 +8,20 @@ if (heroLogo) {
   }
 }
 
+const picker = document.querySelector('.photo-picker');
+const photoChoices = picker.querySelectorAll('button');
+for (const choice of photoChoices) {
+  choice.addEventListener('click', () => {
+    for (const button of photoChoices) {
+      const selected = button === choice;
+      const image = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-pressed', String(selected));
+      image.setAttribute('aria-hidden', String(!selected));
+    }
+  });
+}
+picker.hidden = false;
+
 // Expire dated notices at the restaurant's midnight, including for visitors traveling.
 const restaurantDate = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'
